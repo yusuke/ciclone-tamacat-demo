@@ -27,6 +27,7 @@ public class E2ETest {
         FirefoxDriver driver = new FirefoxDriver();
         try {
             driver.get("http://localhost:" + port + "/");
+
             WebElement name = driver.findElement(By.id("name"));
             name.clear();
 
