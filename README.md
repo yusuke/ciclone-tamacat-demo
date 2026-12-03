@@ -101,12 +101,12 @@ src/
 
 ## 依存関係
 
-- Spring Boot 3.1.4
-  - spring-boot-starter-web
+- Spring Boot 4.2.0
+  - spring-boot-starter-webmvc
   - spring-boot-starter-validation
   - spring-boot-starter-thymeleaf
 - テスト
-  - spring-boot-starter-test
+  - spring-boot-starter-webmvc-test
   - selenium-java 4.21.0
 
 ## テストの実行
