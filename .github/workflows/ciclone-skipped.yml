@@ -1,0 +1,22 @@
+name: CIclone skipped reproduction
+
+on:
+  workflow_dispatch:
+    inputs:
+      skip_job:
+        description: ジョブ全体をスキップする（オフの場合はステップだけをスキップ）
+        type: boolean
+        default: true
+
+permissions: {}
+
+jobs:
+  probe:
+    if: ${{ ! inputs.skip_job }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Success control
+        run: echo 'Control step ran'
+      - name: Skipped action
+        if: ${{ false }}
+        uses: actions/checkout@v4

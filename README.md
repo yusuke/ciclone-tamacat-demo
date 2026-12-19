@@ -116,6 +116,23 @@ src/
 ./gradlew test
 ```
 
+### CIclone で GitHub Actions のスキップ表示を確認する
+
+`CIclone skipped reproduction` は手動実行専用で、Gradle や E2E テストは実行しません。ワークフローがデフォルトブランチに反映されたら、GitHub の **Actions → CIclone skipped reproduction → Run workflow** から次の2通りで実行します。
+
+| `skip_job` | GitHub Actions で確認する対象 | 期待する conclusion |
+| --- | --- | --- |
+| オン（既定） | ジョブ `probe` | `skipped`（ステップは実行されない） |
+| オフ | `probe` 内の `Success control` / `Skipped action` | 順に `success` / `skipped`（ジョブは `success`） |
+
+各実行の URL 末尾の数値を `RUN_ID` に指定すると、ワークフロー全体・ジョブ・ステップの結果を区別して確認できます。
+
+```bash
+gh run view RUN_ID --json conclusion,jobs --jq '{run: .conclusion, jobs: [.jobs[] | {name, conclusion, steps: [.steps[] | {name, conclusion}]}]}'
+```
+
+CIclone で同じリポジトリの同じ実行 ID を開き、GitHub で `skipped` の対象が CIclone で `FAILED` なら報告の再現です。実行全体の表示しかない場合は、ジョブやステップではなく `run` の値と比較してください。
+
 ## ライセンス
 
 このプロジェクトはCC0でライセンスされています - 詳細は [samuraism.com](https://samuraism.com) をご覧ください。
