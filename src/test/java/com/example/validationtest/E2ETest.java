@@ -24,8 +24,6 @@ public class E2ETest {
 
     @Test
     void 名前が長すぎ() {
-
-
         FirefoxDriver driver = new FirefoxDriver();
         try {
             driver.get("http://localhost:" + port + "/");
